@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0; padding: 0;
+  background: #f9fafc; color: #333;
+}
+header {
+  position: fixed; top: 0; width: 100%;
+  background: #2c3e50; color: #fff;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 40px; z-index: 10;
+}
+nav a {
+  color: #fff; text-decoration: none;
+  margin: 0 10px; font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+
+section {
+  padding: 100px 40px 60px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Home */
+#home {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap;
+}
+#home img {
+  width: 250px; border-radius: 10px;
+}
+.btn {
+  background: #3498db; color: #fff; padding: 10px 20px;
+  text-decoration: none; border-radius: 5px; transition: 0.3s;
+}
+.btn:hover { background: #1d6fa5; }
+
+/* About */
+#about {
+  display: flex; flex-direction: column; align-items: center;
+}
+.skills {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap: 10px; margin-top: 20px; width: 100%; max-width: 600px;
+}
+.skill {
+  background: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center;
+}
+
+/* Projects */
+.projects {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 15px;
+}
+.project {
+  background: #fff; padding: 20px; border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Achievements */
+.achievements .card {
+  background: #fff; margin: 15px 0; padding: 15px;
+  border-left: 10px solid #2980b9; border-radius: 5px;
+}
+
+/* Contact */
+form {
+  display: flex; flex-direction: column;
+  max-width: 400px; margin: 0 auto; gap: 10px;
+}
+input, textarea {
+  padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+}
+button {
+  background: #3498db; color: white; border: none;
+  padding: 10px; border-radius: 5px; transition: 0.3s;
+}
+button:hover { background: #1d6fa5; }
+
+footer {
+  text-align: center; padding: 20px; background: #2c3e50; color: white;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>My Portfolio</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home">
+  <div>
+    <h1>Welcome to My Portfolio</h1>
+    <p>Hi! I'm an Computer Science student passionate about web design and coding.</p>
+    <a href="#projects" class="btn">Explore My Work</a>
+  </div>
+  <img src="data:image/png;base64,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" alt="My photo">
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I’m Shweta Naik, a tech explorer who loves learning and creating innovative projects.</p>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">Java</div>
+    <div class="skill">Python</div>
+    <div class="skill">C</div>
+    <div class="skill">Problem Solving</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>My personal site built using HTML & CSS.</p>
+    </div>
+    <div class="project">
+      <h3>Java Calculator</h3>
+      <p>A basic calculator using switch-case in Java.</p>
+    </div>
+    <div class="project">
+      <h3>Student DB System</h3>
+      <p>A simple data management project for students.</p>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2>Achievements</h2>
+  <div class="achievements">
+    <div class="card">
+      <h3>Best Student Award</h3>
+      <p>Recognized for top academic performance in 2024.</p>
+    </div>
+    <div class="card">
+      <h3>Hackathon Winner</h3>
+      <p>1st place in coding hackathon among 50+ participants.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="4" placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p>Follow me on:
+    <a href="#">LinkedIn</a> |
+    <a href="#">GitHub</a> |
+    <a href="#">Instagram</a>
+  </p>
+</section>
+
+<footer>
+  <p>© 2025 Shweta Naiks | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
